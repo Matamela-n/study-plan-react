@@ -1,7 +1,13 @@
 import { useState, useRef } from "react";
 import { useLocalStorage } from "../hooks/useLocalStorage.js";
 
-const WEEKLY_TARGET_HOURS = 10;
+function getWeeklyTargetHours() {
+  const settings = readStorage("studyPlanSettings", {});
+  const goalStr = settings?.preferences?.studyGoal || "2 hours";
+  const match = String(goalStr).match(/\d+/);
+  const dailyHours = match ? Number(match[0]) : 2;
+  return dailyHours * 5;
+}
 
 const starterGoals = [
   {
@@ -202,12 +208,13 @@ export default function Goals() {
       ? Math.round(goals.reduce((sum, g) => sum + g.progress, 0) / goals.length)
       : 0;
 
+  const weeklyTargetHours = getWeeklyTargetHours();
   const weeklyHours = getWeeklyHours();
   const weeklyPercent = Math.min(
     100,
-    Math.round((weeklyHours / WEEKLY_TARGET_HOURS) * 100)
+    Math.round((weeklyHours / weeklyTargetHours) * 100)
   );
-  const weeklyRemaining = Math.max(0, WEEKLY_TARGET_HOURS - weeklyHours);
+  const weeklyRemaining = Math.max(0, weeklyTargetHours - weeklyHours);
 
   const badges = [
     {
