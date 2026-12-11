@@ -1,5 +1,15 @@
 import { useState, useRef } from "react";
 import { useLocalStorage } from "../hooks/useLocalStorage.js";
+import PageHeader from "../components/PageHeader.jsx";
+
+function readStorage(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
 
 function getWeeklyTargetHours() {
   const settings = readStorage("studyPlanSettings", {});
@@ -71,15 +81,6 @@ const starterGoals = [
     completed: false,
   },
 ];
-
-function readStorage(key, fallback) {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
-  } catch {
-    return fallback;
-  }
-}
 
 function getDateKey(date) {
   const year = date.getFullYear();
@@ -312,18 +313,11 @@ export default function Goals() {
 
   return (
     <>
-      <header className="page-header">
-        <div>
-          <p className="eyebrow">DREAM IT. PLAN IT. ACHIEVE IT.</p>
-          <h1>My Goals 🎯</h1>
-          <p>Set your intentions and turn them into achievements.</p>
-        </div>
-
-        <div className="profile">
-          <div className="profile-avatar">S</div>
-          <span>Student</span>
-        </div>
-      </header>
+      <PageHeader
+        eyebrow="DREAM IT. PLAN IT. ACHIEVE IT."
+        title="My Goals 🎯"
+        subtitle="Set your intentions and turn them into achievements."
+      />
 
       <section className="goals-banner">
         <div>
@@ -400,7 +394,7 @@ export default function Goals() {
           <div className="weekly-goal-info">
             <span className="weekly-goal-icon">⏱️</span>
             <div>
-              <h3>Study for {WEEKLY_TARGET_HOURS} hours</h3>
+              <h3>Study for {weeklyTargetHours} hours</h3>
               <p>Your weekly study time target.</p>
             </div>
           </div>
